@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--grape:#2b1257;--pink:#ff4fa3;--sun:#ffd23f;--aqua:#27e0c0;--ink:#2b1257;--paper:#fff;--soft:#f6efff}
+:root{--grape:#2b1257;--pink:#ff4fa3;--sun:#ffd23f;--aqua:#27e0c0;--ink:#2b1257;--paper:#fff;--soft:#f6efff;--muted:#6b5a8a}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;min-height:100vh;color:var(--ink);font:700 16px/1.4 Nunito,system-ui,sans-serif;background-color:var(--grape);
 background-image:radial-gradient(var(--pink) 3px,transparent 4px),radial-gradient(var(--sun) 3px,transparent 4px),radial-gradient(var(--aqua) 3px,transparent 4px);
 background-size:90px 90px,130px 130px,170px 170px;background-position:10px 20px,60px 70px,100px 10px}
@@ -17,14 +18,16 @@ header{text-align:center;padding:28px 16px 8px;color:#fff}
 h1{font:700 clamp(2.2rem,9vw,3.6rem)/1 Fredoka,Nunito,sans-serif;margin:0}
 .plus{display:inline-grid;place-items:center;width:.85em;height:.85em;margin:0 .06em;border-radius:50%;background:var(--sun);color:var(--grape);vertical-align:.05em}
 header p{margin:8px 0 0;font-weight:800;color:var(--aqua)}
-main{max-width:620px;margin:0 auto;padding:12px 14px 60px;display:grid;gap:14px}
+main,#pg,#pm{display:grid;gap:14px}
+main{max-width:620px;margin:0 auto;padding:12px 14px 60px}
 .card{background:var(--paper);border-radius:22px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 h2{font:700 1.25rem Fredoka,sans-serif;margin:0 0 12px}
+h3{font:700 1rem Fredoka,sans-serif;margin:20px 0 8px}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:var(--ink)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-input[type=password],input[type=text],input[type=search],textarea{width:100%;font:inherit;padding:12px;border:2px solid #d9c9f5;border-radius:14px;color:var(--ink)}
+input[type=password],input[type=text],input[type=search],textarea,select{width:100%;font:inherit;padding:12px;border:2px solid #d9c9f5;border-radius:14px;color:var(--ink);background:#fff}
 textarea{min-height:110px;resize:vertical}
-label{display:block;font-weight:800}
+label{display:block;font-weight:800;margin-top:10px}
 .big{width:100%;padding:14px;margin-top:12px;background:var(--pink);color:#fff;font:700 1.1rem Fredoka,sans-serif}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .seg button{padding:12px;background:var(--soft)}
@@ -34,13 +37,23 @@ label{display:block;font-weight:800}
 .ghost{background:rgba(255,255,255,.18);color:#fff;padding:8px 14px}
 .owe{background:var(--sun);border-radius:18px;padding:16px;text-align:center}
 .owe b{display:block;font:700 2.6rem/1.1 Fredoka,sans-serif}
-.rows{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-weight:700}
+.owe small{display:block;font-weight:700;opacity:.8}
+.rows{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .rows li{display:flex;justify-content:space-between;gap:10px}
 .note{font-size:.9rem;opacity:.8;margin:10px 0 0}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td{padding:6px 0;border-bottom:1px dashed #d9c9f5}
+.tbl td:last-child{text-align:right;white-space:nowrap}
+.tbl .tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:800}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.items li{display:grid;grid-template-columns:1fr minmax(110px,auto) auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.items li div{display:flex;flex-direction:column}
+.items select{padding:8px}
+.add{margin-top:12px;background:var(--aqua);padding:10px 16px;font-weight:800}
 #list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 #list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:10px 12px}
 #list li.in{background:#d8fbf3}
-.chk{display:flex;align-items:center;gap:12px;flex:1 1 160px;min-width:0}
+.chk{display:flex;align-items:center;gap:12px;flex:1 1 160px;min-width:0;margin:0}
 .chk input{width:28px;height:28px;accent-color:var(--pink);flex:none}
 .chk span{overflow-wrap:anywhere}
 .out{font-style:normal;font-size:.8rem;background:var(--pink);color:#fff;border-radius:99px;padding:2px 10px}
@@ -49,6 +62,10 @@ label{display:block;font-weight:800}
 .pr button.on{background:var(--grape);color:#fff;box-shadow:none}
 .x{background:transparent;font-size:1.4rem;padding:4px 10px;color:#c0105a}
 .count{font-weight:800;margin-bottom:10px}
+.fin{font-size:.88rem;padding:12px 16px}
+.finhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.eye{background:var(--soft);padding:8px 10px;display:grid;place-items:center}
+.fin .tbl{margin-top:8px;color:#4a3b6b;font-weight:600}
 </style>
 </head>
 <body>
@@ -57,8 +74,18 @@ label{display:block;font-weight:800}
 <script>
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => 'R$ ' + Number(n).toLocaleString('pt-BR');
-let role = null, guests = [], sum = null, timer = null, addPaid = 85;
+const brl = c => 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const parseBRL = v => {
+  v = String(v).trim().replace(/[R$\s]/g, '');
+  if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+  return Math.round(parseFloat(v) * 100);
+};
+const PEOPLE = ['Felops', 'Febarros', 'Ciça'];
+const SVG = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const EYE = SVG('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>');
+const EYE_OFF = SVG('<path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>');
+let role = null, guests = [], fin = null, bar = null, barOn = false, barTimer = null, timer = null, addPaid = 85;
 
 async function api(url, opts = {}) {
   const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
@@ -85,21 +112,35 @@ function loginView() {
   $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
 }
 
+const payerSel = (id, v) => `<select data-eid="${id}" aria-label="Quem pagou">${[['todos', 'Os três'], ...PEOPLE.map(p => [p, p])]
+  .map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+
 function appView() {
   const owner = role === 'owner';
+  barOn = false; bar = null; clearTimeout(barTimer);
   $('#app').innerHTML = `<div class="bar"><span>${owner ? 'Aniversariante' : 'Portaria'}</span><button class="ghost" id="out">Sair</button></div>
-    ${owner ? '<section class="card" id="sum"></section>' : ''}
-    <section class="card">${owner
-      ? `<h2>Adicionar convidados</h2><label for="names">Um nome por linha</label><textarea id="names" placeholder="Maria Silva&#10;João Souza"></textarea><button class="big" id="add">Adicionar à lista (R$ 60)</button>`
-      : `<h2>Chegou alguém de fora da lista?</h2><label for="nm">Nome</label><input id="nm" type="text" autocomplete="off"><p class="note" style="margin:12px 0 6px">Quanto essa pessoa paga?</p><div class="seg" id="addPaid"><button data-p="60">R$ 60</button><button data-p="85" class="on">R$ 85</button></div><button class="big" id="add">Adicionar e marcar presença</button>`}
-      <p class="err" id="addErr" role="alert"></p></section>
-    <section class="card"><div class="count" id="cnt"></div><input id="q" type="search" placeholder="Buscar nome" aria-label="Buscar nome"><ul id="list"></ul></section>`;
-  $('#out').onclick = async () => { await api('/api/logout', { method: 'POST' }); role = null; loginView(); };
+    ${owner ? '<div class="seg" id="tabs" style="margin:0"><button data-t="guests" class="on">Convidados</button><button data-t="money">Contas</button></div>' : ''}
+    <div id="pg">
+      <section class="card">${owner
+        ? `<h2>Adicionar convidados</h2><label for="names" style="margin-top:0">Um nome por linha</label><textarea id="names" placeholder="Maria Silva&#10;João Souza"></textarea><button class="big" id="add">Adicionar à lista (R$ 60)</button>`
+        : `<h2>Chegou alguém de fora da lista?</h2><label for="nm" style="margin-top:0">Nome</label><input id="nm" type="text" autocomplete="off"><p class="note" style="margin:12px 0 6px">Quanto essa pessoa paga?</p><div class="seg" id="addPaid" style="margin:0"><button data-p="60">R$ 60</button><button data-p="85" class="on">R$ 85</button></div><button class="big" id="add">Adicionar e marcar presença</button>`}
+        <p class="err" id="addErr" role="alert"></p></section>
+      <section class="card"><div class="count" id="cnt"></div><input id="q" type="search" placeholder="Buscar nome" aria-label="Buscar nome"><ul id="list"></ul></section>
+      ${owner ? '' : `<section class="card fin"><div class="finhead"><span>Financeiro</span><button class="eye" id="eye" aria-pressed="false" aria-label="Mostrar valores do bar">${EYE_OFF}</button></div><div id="finbody" hidden></div></section>`}
+    </div>
+    ${owner ? `<div id="pm" hidden><section class="card" id="fin">
+      <h2>Contas dos aniversariantes</h2><div id="finTop"></div>
+      <button class="add" id="newExp" aria-expanded="false">＋ Adicionar despesa</button>
+      <div id="expForm" hidden>
+        <label for="eDesc">O que foi comprado<input id="eDesc" type="text" placeholder="ex.: garrafas de shot"></label>
+        <label for="eVal">Valor (R$)<input id="eVal" type="text" inputmode="decimal" placeholder="ex.: 420 ou 420,50"></label>
+        <label for="ePayer">Quem pagou<select id="ePayer">${PEOPLE.map(p => `<option>${p}</option>`).join('')}</select></label>
+        <p class="note">O valor é dividido igualmente entre os três.</p>
+        <button class="big" id="eAdd">Salvar despesa</button><p class="err" id="eErr" role="alert"></p></div>
+      <div id="finBottom"></div></section></div>` : ''}`;
+
+  $('#out').onclick = async () => { await api('/api/logout', { method: 'POST' }); role = null; barOn = false; bar = null; clearTimeout(barTimer); loginView(); };
   $('#q').oninput = renderList;
-  addPaid = 85;
-  document.querySelectorAll('#addPaid button').forEach(b => b.onclick = () => {
-    addPaid = Number(b.dataset.p); document.querySelectorAll('#addPaid button').forEach(x => x.classList.toggle('on', x === b));
-  });
   $('#add').onclick = async () => {
     try {
       const body = owner ? { names: $('#names').value.split('\n') } : { name: $('#nm').value, paid: addPaid };
@@ -107,30 +148,56 @@ function appView() {
       (owner ? $('#names') : $('#nm')).value = ''; $('#addErr').textContent = ''; load();
     } catch (e) { $('#addErr').textContent = e.message; }
   };
-  $('#list').onchange = e => { const id = e.target.dataset.id; if (e.target.dataset.a !== undefined) patch(id, { arrived: e.target.checked }); };
+  $('#list').onchange = e => { if (e.target.dataset.a !== undefined) patch(e.target.dataset.id, { arrived: e.target.checked }); };
   $('#list').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.p) patch(b.dataset.id, { paid: Number(b.dataset.p) });
     if (b.dataset.del !== undefined && confirm('Remover este convidado?')) api('/api/guests/' + b.dataset.id, { method: 'DELETE' }).then(load).catch(fail);
   };
+  if (owner) {
+    document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+      $('#pg').hidden = b.dataset.t !== 'guests'; $('#pm').hidden = b.dataset.t !== 'money';
+    });
+    $('#newExp').onclick = () => { const h = $('#expForm').hidden; $('#expForm').hidden = !h; $('#newExp').setAttribute('aria-expanded', h); };
+    $('#eAdd').onclick = async () => {
+      try {
+        await api('/api/expenses', { method: 'POST', body: { descr: $('#eDesc').value, amount: parseBRL($('#eVal').value), payer: $('#ePayer').value } });
+        $('#eDesc').value = ''; $('#eVal').value = ''; $('#eErr').textContent = ''; $('#expForm').hidden = true; load();
+      } catch (e) { $('#eErr').textContent = e.message; }
+    };
+    $('#fin').onchange = e => { if (e.target.dataset.eid) api('/api/expenses/' + e.target.dataset.eid, { method: 'PATCH', body: { payer: e.target.value } }).then(load).catch(fail); };
+    $('#fin').onclick = e => {
+      const b = e.target.closest('[data-del]');
+      if (b && confirm('Remover esta despesa?')) api('/api/expenses/' + b.dataset.del, { method: 'DELETE' }).then(load).catch(fail);
+    };
+  } else {
+    $('#eye').onclick = async () => {
+      barOn = !barOn; clearTimeout(barTimer);
+      if (barOn) { try { bar = await api('/api/bar'); } catch (e) { return fail(e); } barTimer = setTimeout(hideBar, 30000); }
+      else bar = null;
+      renderBar();
+    };
+  }
   load(); clearInterval(timer); timer = setInterval(load, 15000);
 }
 
+function hideBar() { barOn = false; bar = null; renderBar(); }
 const fail = e => { if (e.status === 401) { role = null; loginView(); } else alert(e.message); };
 const patch = (id, body) => api('/api/guests/' + id, { method: 'PATCH', body }).then(load).catch(fail);
 
 async function load() {
   try {
     guests = await api('/api/guests');
-    sum = role === 'owner' ? await api('/api/summary') : null;
-    renderList(); renderSum();
+    if (role === 'owner') fin = await api('/api/finance');
+    else if (barOn) bar = await api('/api/bar');
+    renderList(); renderFin(); renderBar();
   } catch (e) { fail(e); }
 }
 
 function renderList() {
   const q = ($('#q').value || '').toLowerCase();
-  const arrived = guests.filter(g => g.arrived).length;
-  $('#cnt').textContent = `Chegaram ${arrived} de ${guests.length}`;
+  $('#cnt').textContent = `Chegaram ${guests.filter(g => g.arrived).length} de ${guests.length}`;
   const shown = guests.filter(g => g.name.toLowerCase().includes(q));
   $('#list').innerHTML = shown.length ? shown.map(g => `<li class="${g.arrived ? 'in' : ''}">
     <label class="chk"><input type="checkbox" data-id="${g.id}" data-a ${g.arrived ? 'checked' : ''}><span>${esc(g.name)}</span></label>
@@ -142,17 +209,37 @@ function renderList() {
     : '<li>Nenhum convidado por aqui ainda.</li>';
 }
 
-function renderSum() {
-  if (!sum) return;
-  const s = sum, due = s.saldo > 0;
-  $('#sum').innerHTML = `<h2>Conta com o bar</h2>
-    <div class="owe">${due ? 'Os aniversariantes devem ao bar' : 'Nada a pagar ao bar'}<b>${money(due ? s.saldo : 0)}</b></div>
-    <ul class="rows">
-      <li><span>Chegaram pagando R$ 60</span><span>${s.pagam60} × R$ 25 = ${money(s.cota)}</span></li>
-      <li><span>Adiantado ao bar</span><span>− ${money(s.adiantado)}</span></li>
-      <li><span>Chegaram pagando R$ 85</span><span>${s.pagam85} (não entram na conta)</span></li>
-      <li><span>Arrecadado na portaria</span><span>${money(s.arrecadado)}</span></li>
-    </ul>${due ? '' : '<p class="note">O adiantamento de R$ 1.000 cobre as cotas dos aniversariantes.</p>'}
+const barTable = b => `<table class="tbl">${b.rows.map(r => `<tr><td>${esc(r.label)}</td><td>${brl(r.amount)}</td></tr>`).join('')}
+  <tr class="tot"><td>Total do bar</td><td>${brl(b.total)}</td></tr></table>`;
+
+function renderBar() {
+  const body = $('#finbody'); if (!body) return;
+  $('#eye').setAttribute('aria-pressed', barOn);
+  $('#eye').setAttribute('aria-label', barOn ? 'Esconder valores do bar' : 'Mostrar valores do bar');
+  $('#eye').innerHTML = barOn ? EYE : EYE_OFF;
+  body.hidden = !(barOn && bar);
+  body.innerHTML = barOn && bar ? barTable(bar) : '';
+}
+
+function renderFin() {
+  if (!fin || !$('#finTop')) return;
+  if (document.activeElement && document.activeElement.tagName === 'SELECT' && $('#fin').contains(document.activeElement)) return;
+  const f = fin, cota = f.items.find(i => i.kind === 'cota');
+  $('#finTop').innerHTML = `
+    <div class="owe">Cada aniversariante gasta<b>${brl(f.share)}</b><small>Total das contas ${brl(f.total)} ÷ 3</small></div>
+    <h3>O bar está ganhando</h3>${barTable(f.bar)}
+    <h3>Contas e quem pagou</h3>
+    <ul class="items">${f.items.map(i => `<li><div><span>${esc(i.descr)}</span><b>${brl(i.amount)}</b></div>${payerSel(i.id, i.payer)}
+      ${i.kind === 'extra' ? `<button class="x" data-del="${i.id}" aria-label="Remover ${esc(i.descr)}">×</button>` : ''}</li>`).join('')}</ul>
+    <p class="note">“Os três” quer dizer que cada um pagou uma parte igual. Se só um pagou, escolha o nome dele.</p>`;
+  $('#finBottom').innerHTML = `
+    <h3>Resumo de cada um</h3>
+    <ul class="rows">${PEOPLE.map(p => `<li><span>${p}</span><span>gasta ${brl(f.share)} · pagou ${brl(f.paid[p])}</span></li>`).join('')}</ul>
+    <h3>Acertos entre vocês</h3>
+    ${f.transfers.length ? `<ul class="rows">${f.transfers.map(t => `<li><span>${t.from} deve a ${t.to}</span><span>${brl(t.amount)}</span></li>`).join('')}</ul>` : '<p class="note" style="margin:0">Ninguém deve nada a ninguém.</p>'}
+    <h3>A pagar ao bar no fim da festa</h3>
+    ${cota.amount > 0 ? `<ul class="rows">${PEOPLE.filter(p => f.final[p] > 0).map(p => `<li><span>${p}</span><span>${brl(f.final[p])}</span></li>`).join('')}</ul>`
+      : '<p class="note" style="margin:0">Nada: o adiantamento já cobre a cota dos aniversariantes.</p>'}
     <p class="note">Só conta quem foi marcado como “chegou”.</p>`;
 }
 

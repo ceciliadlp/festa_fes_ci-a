@@ -67,23 +67,52 @@ app.delete('/api/guests/:id', need('owner'), async (req, res) => {
   res.json({ ok: true });
 });
 
-// Cada pessoa custa R$85 ao bar: quem paga R$60 deixa R$25 para os aniversariantes, quem paga R$85 deixa R$0.
-app.get('/api/summary', need('owner'), async (req, res) => {
-  const { rows: [s] } = await pool.query(`select
-    count(*)::int as total,
+const { PAYERS, calc } = require('./calc');
+async function finance() {
+  const { rows: [g] } = await pool.query(`select
     count(*) filter (where arrived)::int as chegaram,
-    count(*) filter (where arrived and paid = 60)::int as pagam60,
-    count(*) filter (where arrived and paid = 85)::int as pagam85,
-    coalesce(sum(paid) filter (where arrived), 0)::int as arrecadado,
+    coalesce(sum(paid) filter (where arrived), 0)::int as door,
     coalesce(sum(85 - paid) filter (where arrived), 0)::int as cota from guests`);
-  res.json({ ...s, adiantado: 1000, saldo: s.cota - 1000 });
+  const { rows } = await pool.query('select * from expenses order by id');
+  return calc(g, rows);
+}
+app.get('/api/finance', need('owner'), async (req, res) => res.json(await finance()));
+app.get('/api/bar', need('owner', 'guard'), async (req, res) => res.json((await finance()).bar));
+app.post('/api/expenses', need('owner'), async (req, res) => {
+  const descr = String(req.body.descr || '').trim().slice(0, 80);
+  const amount = Math.round(Number(req.body.amount));
+  const payer = PAYERS.includes(req.body.payer) ? req.body.payer : null;
+  if (!descr || !(amount > 0) || !payer) return res.status(400).json({ error: 'Preencha descrição, valor e quem pagou' });
+  await pool.query("insert into expenses(descr, amount, payer, kind) values($1, $2, $3, 'extra')", [descr, amount, payer]);
+  res.json({ ok: true });
+});
+app.patch('/api/expenses/:id', need('owner'), async (req, res) => {
+  if (!PAYERS.includes(req.body.payer)) return res.status(400).json({ error: 'Pagador inválido' });
+  await pool.query('update expenses set payer=$1 where id=$2', [req.body.payer, req.params.id]);
+  res.json({ ok: true });
+});
+app.delete('/api/expenses/:id', need('owner'), async (req, res) => {
+  await pool.query("delete from expenses where id=$1 and kind='extra'", [req.params.id]);
+  res.json({ ok: true });
 });
 
-app.use(express.static(__dirname + '/public'));
+const fs = require('fs');
+const home = fs.existsSync(__dirname + '/index.html') ? __dirname + '/index.html' : __dirname + '/public/index.html';
+app.get('/', (req, res) => res.sendFile(home));
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Erro no servidor' }); });
 
 pool.query(`create table if not exists guests (
   id serial primary key, name text not null, from_list boolean not null default true,
   arrived boolean not null default false, paid int not null default 60, created_at timestamptz default now())`)
+  .then(() => pool.query(`create table if not exists expenses (
+    id serial primary key, descr text not null, amount int not null default 0,
+    payer text not null default 'todos', kind text not null default 'extra')`))
+  .then(() => pool.query('select count(*)::int as n from expenses'))
+  .then(async ({ rows: [{ n }] }) => {
+    if (!n) await pool.query(`insert into expenses(descr, amount, kind) values
+      ('Adiantamento (mínimo de 40 convidados)', 100000, 'adiantamento'),
+      ('Alimentação', 115300, 'bar'), ('Taxa de limpeza', 35000, 'bar'),
+      ('Cota final ao bar (no fim da festa)', 0, 'cota')`);
+  })
   .then(() => app.listen(process.env.PORT || 3000, () => console.log('no ar')))
   .catch(e => { console.error(e); process.exit(1); });
